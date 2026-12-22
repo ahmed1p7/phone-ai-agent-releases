@@ -1,8 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "2.1.4",
-  "notes": "- دمج Yuna في main — نظام التحديث التلقائي + إصلاح الترجمة",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v4/eiko-2.1.4.apk",
-  "apkSize": 4562498,
-  "publishedAt": "2026-12-22T14:23:13Z"
+  "versionCode": 5,
+  "versionName": "2.1.5",
+  "notes": "- fix: الاعتماد على واجهة الإصدارات (الأحدث دائماً) مع البيان بديلاً + فاصل 15 دقيقة بين الفحوص",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v5/eiko-2.1.5.apk",
+  "apkSize": 4563334,
+  "publishedAt": "2026-12-22T14:28:41Z"
 }
