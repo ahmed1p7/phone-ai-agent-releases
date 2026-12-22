@@ -1,0 +1,8 @@
+{
+  "versionCode": 3,
+  "versionName": "2.1.3",
+  "notes": "- ci: تمرير اسم فرع القناة إلى jq كمتغير --arg",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v3/eiko-2.1.3.apk",
+  "apkSize": 4562498,
+  "publishedAt": "2026-12-22T13:07:38Z"
+}
