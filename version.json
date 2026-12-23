@@ -1,8 +1,10 @@
 {
-  "versionCode": 6,
-  "versionName": "2.1.6",
-  "notes": "- Merge pull request #3 from ahmed1p7/main",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v6/eiko-2.1.6.apk",
-  "apkSize": 4563338,
-  "publishedAt": "2026-12-22T15:03:22Z"
+  "versionCode": 1042,
+  "versionName": "2.2.42",
+  "notes": "- رسالة بوابة التوقيع أدق: كشف APK غير الموقّع (app-release-unsigned.apk) بإدراج قائمة الأسرار المطلوبة الخمسة بدل رسالة «لم يُبن» المضللة",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1042/eiko-2.2.42.apk",
+  "size": 51841181,
+  "apkSize": 51841181,
+  "sha256": "9d91c6b55b6dc5919283ccdbd35a897e7432b8f42c67c44092d13ae3f13e1d1b",
+  "publishedAt": "2026-12-23T13:27:12Z"
 }
