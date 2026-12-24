@@ -1,10 +1,10 @@
 {
-  "versionCode": 1042,
-  "versionName": "2.2.42",
-  "notes": "- رسالة بوابة التوقيع أدق: كشف APK غير الموقّع (app-release-unsigned.apk) بإدراج قائمة الأسرار المطلوبة الخمسة بدل رسالة «لم يُبن» المضللة",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1042/eiko-2.2.42.apk",
-  "size": 51841181,
-  "apkSize": 51841181,
-  "sha256": "9d91c6b55b6dc5919283ccdbd35a897e7432b8f42c67c44092d13ae3f13e1d1b",
-  "publishedAt": "2026-12-23T13:27:12Z"
+  "versionCode": 1043,
+  "versionName": "2.2.43",
+  "notes": "- الوكيل الدائم — جسر موحد /wake-command: نقطة نهاية واحدة موثقة بين التطبيق والوكيل (المخطط: text أو audio_base64_wav + await اختياري يرد بنتيجة التنفيذ) + فحص سريع بلا رمز GET /health //ping يستعمله --doctor + إيقاف طارئ POST /cancel (إلغاء الأمر الجاري) و /shutdown (إيقاف نظيف) بالرمز + عبارات إيقاف الجلسة («توقف»/«انتهيت»/stop) تلغي بلا تنفيذ جديد + anti-loop: نفس النص المتكرر يُتجاهل (التطبيق يسمع نفسه أو ضجيج) + سجلات حقيقية إلى ~/eiko-daemon.log مع سطر لكل طلب بدل الكتم التام + إصلاح جذر: فحص فعلي لاتصال التطبيق كل نبضة (كان NameError بلا import phone يُبتلع فتبقى الحالة «غير متصل» دائماً) + stop_process بتصعيد SIGTERM→SIGKILL وkill_stale_daemons للعمليات العالقة + المخطط الصارم: 400 لكل جسم خاطئ و404 JSON لأي مسار آخر — لا ردّ فراغ أبداً + المستهلكون مواءمون: WakeWordService.kt على المسار الجديد وeiko.py يرجع الملخص لأوضاع await وREADME يوثق كل المسارات + اختبارات جديدة ×3 (المجموع 65)",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1043/eiko-2.2.43.apk",
+  "size": 51841185,
+  "apkSize": 51841185,
+  "sha256": "8a87af9259f6db7c06a9b2d87feea01de6892aec8d4d833c3f127d05ebfc9402",
+  "publishedAt": "2026-12-24T00:25:25Z"
 }
