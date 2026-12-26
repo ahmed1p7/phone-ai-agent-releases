@@ -1,10 +1,10 @@
 {
-  "versionCode": 1048,
-  "versionName": "2.2.48",
-  "notes": "- إصلاح تجميع Kotlin الذي أوقف النشر (التشغيلات 45-47) + بوابة اختبارات صادقة: - ToolActions: استيراد AlarmClock من android.provider لا android.app (الاستيراد الخاطئ أسقط كل مراجع putExtra/addFlags) - ToolActions: coerceToText(ctx) بدل coerceText غير الموجودة في ClipData.Item - PermissionsActivity: statusViews تصبح ArrayList<TextView> (List لا تملك add داخل apply) - release.yml: set -eo pipefail في خطوتي الاختبارات والبناء — tee كان يبتلع رمز خروج gradle فنجحت بوابة الاختبارات في تشغيل 47 رغم FAILED لـ compileReleaseKotlin",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1048/eiko-2.2.48.apk",
-  "size": 51904159,
-  "apkSize": 51904159,
-  "sha256": "ace640e779679404d775fd670d39c54c055091ca87e4a1244adcc513d5d0c0e9",
-  "publishedAt": "2026-12-26T00:24:46Z"
+  "versionCode": 1049,
+  "versionName": "2.2.49",
+  "notes": "- حل المشكلتين معاً + تشخيص ذاتي (مشكلات تشغيل المستخدم):",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1049/eiko-2.2.49.apk",
+  "size": 51921947,
+  "apkSize": 51921947,
+  "sha256": "53d6c3e84e9cf3ca29f2341edc07bb35dc4df09b696b8cf86b2b485485e3a4a5",
+  "publishedAt": "2026-12-26T00:48:00Z"
 }
