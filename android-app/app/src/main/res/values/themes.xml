@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الجزء 2 — Material 3: النمط الرئيسي (فاتح) -->
+    <style name="Theme.Eiko" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/eiko_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorPrimary">@color/teal_primary</item>
+        <item name="colorOnPrimary">@color/eiko_on_primary</item>
+        <item name="colorPrimaryContainer">@color/teal_container</item>
+        <item name="colorOnPrimaryContainer">@color/teal_on_container</item>
+        <item name="colorSecondary">@color/teal_secondary</item>
+        <item name="colorSurface">@color/eiko_surface</item>
+        <item name="colorOnSurface">@color/eiko_on_surface</item>
+        <item name="colorSurfaceVariant">@color/eiko_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/eiko_on_surface_variant</item>
+        <item name="colorError">@color/eiko_error</item>
+        <item name="android:colorBackground">@color/eiko_background</item>
+    </style>
+
+    <!-- نص الحالة: سليم/تحذير/خطر — ألوان ثابتة للمعنى لا للزينة -->
+    <style name="TextAppearance.Eiko.StatusOk" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/status_ok</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.Eiko.StatusWarn" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/status_warn</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.Eiko.StatusBad" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/eiko_error</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- الجزء 2 — أهداف لمس كبيرة: كل زر إيكو بحد أدنى 56dp وحجم نص مقروء -->
+    <style name="Widget.Eiko.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <style name="Widget.Eiko.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <style name="Widget.Eiko.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+</resources>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إيكو</string>
+    <string name="app_title">إيكو — مساعد هاتفك الذكي</string>
+    <string name="app_desc">«اليد والعين»: يقرأ شجرة عناصر شاشة هاتفك وينقر ويكتب ويفتح التطبيقات، ويستقبل أوامره من وكيل بايثون في Termux عبر اتصال محلي فقط 127.0.0.1:8080. لقطة الشاشة تُستخدم فقط عند فشل الشجرة أو بطلبك — قاعدة السرعة</string>
+
+    <string name="status_label">الحالة:</string>
+    <string name="checking">جارٍ الفحص…</string>
+    <string name="status_ok">الخدمة تعمل والخادم جاهز (127.0.0.1:8080) — التطبيق الحالي: %1$s</string>
+    <string name="status_off">الخدمة متوقفة. اضغط «تفعيل خدمة التحكم» ثم فعّل «إيكو» من قائمة خدمات إمكانية الوصول</string>
+    <string name="capture_on">| الرؤية (التقاط الشاشة): جاهزة</string>
+    <string name="capture_off">| الرؤية: غير مفعّلة (اختياري)</string>
+
+    <string name="btn_enable">تفعيل خدمة التحكم</string>
+    <string name="btn_capture">تفعيل التقاط الشاشة (الرؤية)</string>
+    <string name="btn_check">إعادة فحص الحالة</string>
+    <string name="btn_check_update">تحقق من التحديثات</string>
+
+    <string name="version_label">الإصدار الحالي: %1$s (%2$d)</string>
+
+    <!-- الوحدة 0 — الإقران مع Termux -->
+    <string name="token_label">رمز الإقران مع Termux:</string>
+    <string name="token_hint">انسخ الرمز ثم نفّذ في Termux (مرة واحدة فقط):\npython eiko.py --pair-token &lt;الرمز&gt;\nالملف يُخزَّن خارج git في ~/eiko/secrets.json — وبدونه يرفض الخادم كل طلب (401).</string>
+    <string name="btn_copy_token">نسخ رمز الإقران</string>
+    <string name="token_copied">نُسخ الرمز — الصقه في Termux</string>
+    <string name="token_mismatch">الخادم يرفض رمز التطبيق نفسه — امسح بيانات التطبيق ثم أعد الإقران</string>
+
+    <string name="logs_label">سجل العمليات الأخيرة:</string>
+    <string name="no_logs">لا يوجد سجل بعد</string>
+
+    <string name="how_to">طريقة الاستخدام:\n1) فعّل خدمة التحكم من الزر أعلاه\n2) (اختياري) فعّل التقاط الشاشة للرؤية عند فشل الشجرة\n3) ثبّت وكيل بايثون في Termux وشغّله\n4) مثال: python eiko.py «افتح إنستغرام»\n5) الصوت: python eiko.py --listen — ناديه: «يا إيكو…»</string>
+
+    <string name="accessibility_description">خدمة تقرأ شاشة الهاتف وتنفذ النقر والكتابة والفتح بناءً على أوامر وكيل ذكي محلي في Termux. لا ترسل أي بيانات للخارج؛ الاتصال فقط عبر localhost داخل الهاتف</string>
+
+    <!-- التحديثات -->
+    <string name="update_notif_title">يتوفر تحديث لإيكو</string>
+    <string name="update_notif_text">الإصدار %1$s جاهز للتحميل</string>
+    <string name="update_notif_action">اضغط على الإشعار لبدء التحميل والتثبيت</string>
+    <string name="update_screen_title">تحديث جديد متاح</string>
+    <string name="update_screen_version">الإصدار %1$s (رقم %2$d)</string>
+    <string name="update_notes_title">ما الجديد:</string>
+    <string name="update_no_notes">لا توجد ملاحظات لهذا الإصدار.</string>
+    <string name="update_btn_download">تحميل وتثبيت الآن</string>
+    <string name="update_btn_later">لاحقاً</string>
+    <string name="update_checking">جارٍ فحص التحديثات…</string>
+    <string name="update_none">أنت تستخدم أحدث إصدار</string>
+    <string name="update_failed">تعذّر الاتصال بخادم التحديثات</string>
+
+    <string name="download_title">تحميل إيكو %1$s</string>
+    <string name="download_desc">جارٍ تحميل التحديث…</string>
+    <string name="download_progress">جارٍ التحميل… %1$d%%</string>
+    <string name="download_done">التحميل اكتمل</string>
+    <string name="download_failed">فشل التحميل — حاول مرة أخرى</string>
+    <string name="install_permission_needed">اسمح لتطبيق إيكو بتثبيت الحزم من مصدر غير معروف</string>
+    <string name="install_failed">تعذّر فتح مثبت الحزم</string>
+
+    <!-- M3 — كلمة التنبيه «يا إيكو» -->
+    <string name="btn_wake">تفعيل كلمة التنبيه «يا إيكو» (المساعد الدائم)</string>
+    <string name="btn_wake_model">استيراد نموذج كلمة التنبيه (ملف ZIP من alphacephei.com/vosk/models)</string>
+    <string name="wake_started">كلمة التنبيه تعمل — قل: يا إيكو ثم أمرك مباشرة</string>
+    <string name="wake_stopped">أُوقفت كلمة التنبيه</string>
+    <string name="wake_start_failed">رفض النظام بدء خدمة الميكروفون — افتح التطبيق في المقدمة وحاول مرة أخرى</string>
+    <string name="wake_permission_needed">امنح إيكو صلاحية الميكروفون (يطلبها النظام الآن — مرة واحدة)</string>
+    <string name="wake_model_missing">نموذج كلمة التنبيه غير موجود — اضغط «استيراد نموذج كلمة التنبيه» أولاً (ZIP صغير ~40MB)</string>
+    <string name="wake_model_imported">استُورد النموذج ✓ — اضغط الآن «تفعيل كلمة التنبيه»</string>
+    <string name="wake_model_failed">فشل استيراد النموذج — تأكد أنه ZIP نموذج Vosk سليم</string>
+
+    <!-- الوحدة 0 — التحقق من بصمة ملف التحديث -->
+    <string name="verifying_sha">جارٍ التحقق من بصمة الملف (SHA-256)…</string>
+    <string name="sha_ok">البصمة مطابقة — الملف سليم</string>
+    <string name="sha_mismatch">فشل التحقق من بصمة الملف (SHA-256) — لن يُثبَّت الملف، حاول إعادة التحميل</string>
+    <string name="sha_missing">البيان لا يوفر بصمة SHA-256 للتحقق — رفضنا التثبيت احتياطاً (القناة الجديدة تضيفها تلقائياً)</string>
+
+    <!-- ===== الجزء 2 — لوحة الحالة والشاشات الجديدة ===== -->
+    <string name="dashboard_title">لوحة الحالة</string>
+    <string name="status_subtitle">كل بطاقة تظهر حالة مكوّن أساسي — وزر إصلاح مباشر عند نقص شيء</string>
+
+    <!-- بطاقات الحالة -->
+    <string name="card_accessibility_title">خدمة التحكم (إمكانية الوصول)</string>
+    <string name="card_server_title">الخادم المحلي (127.0.0.1:8080)</string>
+    <string name="card_wake_title">كلمة التنبيه «يا إيكو»</string>
+    <string name="card_capture_title">التقاط الشاشة (الرؤية الاحتياطية)</string>
+    <string name="card_battery_title">استثناء البطارية (سامسونج)</string>
+    <string name="card_pair_title">الإقران مع Termux</string>
+    <string name="card_update_title">الإصدار والتحديثات</string>
+    <string name="card_notifications_title">الوصول إلى الإشعارات</string>
+
+    <string name="state_on">تعمل ✓</string>
+    <string name="state_off">متوقفة</string>
+    <string name="state_ready">جاهزة ✓</string>
+    <string name="state_not_ready">غير مفعّلة</string>
+    <string name="state_granted">ممنوحة ✓</string>
+    <string name="state_not_granted">غير ممنوحة</string>
+    <string name="state_exception">مستثناة ✓</string>
+    <string name="state_no_exception">غير مستثناة — قد يقتل النظام الخدمات</string>
+    <string name="state_paired">متصل بالوكيل ✓</string>
+    <string name="state_not_paired">غير متصل — انسخ الرمز إلى Termux</string>
+    <string name="state_up_to_date">أحدث إصدار ✓</string>
+    <string name="state_update_available">تحديث متاح</string>
+
+    <string name="btn_fix_battery">طلب الاستثناء</string>
+    <string name="btn_open_pairing">فتح شاشة الإقران</string>
+    <string name="btn_open_setup">دليل الإعداد خطوة بخطوة</string>
+    <string name="btn_history">السجل</string>
+    <string name="btn_settings">الإعدادات</string>
+
+    <!-- استثناء البطارية (سامسونج Galaxy A54) -->
+    <string name="battery_hint">سامسونج تقتل الخدمات الخلفية بقوة: أضف إيكو إلى «تطبيقات النوم غير المفعّلة» وفعّل «السماح بنشاط الخلفية» من إعدادات البطارية، ثم فعّل الاستثناء هنا</string>
+    <string name="battery_settings_open">فتح إعدادات استثناء البطارية</string>
+
+    <!-- شاشة الإقران -->
+    <string name="pairing_title">رمز الإقران مع Termux</string>
+    <string name="pairing_subtitle">انسخ الأمر الكامل إلى Termux — إقلاع واحد بلا خطوات يدوية</string>
+    <string name="pairing_hint">انسخ الرمز ثم نفّذ في Termux مرة واحدة:\npython eiko.py --pair-token &lt;الرمز&gt;\nالرمز يُخزَّن خارج git في ~/eiko/secrets.json — وبدونه يرفض الخادم كل طلب (401).</string>
+    <string name="token_tap_to_reveal">الرمز مخفي حمايةً — انقر لإظهاره</string>
+    <string name="token_tap_to_hide">انقر للإخفاء مجدداً</string>
+
+    <!-- الميزة 1 — الأمر الكامل الجاهز لـ Termux -->
+    <string name="command_title">أمر التثبيت الكامل (انسخه الصقه في Termux)</string>
+    <string name="command_hint">الأمر يثبّت بايثون ويكتب الرمز في .env ثم يتحقق من الإقران.\nإن كان المستودع في ~/eiko بدل ~/phone-ai-agent فعدّل cd في الأمر قبل التنفيذ.</string>
+    <string name="btn_copy_command">نسخ أمر التثبيت الكامل</string>
+    <string name="command_copied">نُسخ الأمر — الصقه في Termux واضغط Enter</string>
+    <string name="btn_pairing_next">التالي: دليل الإعداد خطوة بخطوة</string>
+
+    <!-- الميزة 3 — شاشة الأذونات وفحص الجاهزية -->
+    <string name="permissions_title">الأذونات وفحص الجاهزية</string>
+    <string name="permissions_subtitle">كل بند أخضر = ممنوح، أحمر = منقوص. الأذونتان الحرجتان (إمكانية الوصول والميكروفون) لا يعمل الوكيل بدونهما.</string>
+    <string name="btn_enable_all">فعّل الكل</string>
+    <string name="btn_open_permission">تفعيل</string>
+    <string name="permissions_ready">كل الأذونات الحرجية ممنوحة ✓ — إيكو جاهز للعمل</string>
+    <string name="permissions_not_ready">بند أحمر واحد على الأقل — الوكيل لن يعمل قبل تفعيل إمكانية الوصول والميكروفون</string>
+    <string name="perm_accessibility">خدمة التحكم (إمكانية الوصول) — حرجة</string>
+    <string name="perm_microphone">الميكروفون (كلمة التنبيه) — حرج</string>
+    <string name="perm_contacts">جهات الاتصال (أوامر الاتصال والواتساب)</string>
+    <string name="perm_phone">الهاتف/الاتصال المباشر (ACTION_CALL)</string>
+    <string name="perm_sms">الرسائل (أوامر الرسائل النصية)</string>
+    <string name="perm_overlay">النوافذ العلوية (اختياري)</string>
+    <string name="perm_battery">استثناء البطارية (سامسونج تقتل الخدمات)</string>
+    <string name="perm_notifications">إشعارات التطبيق (أندرويد 13+)</string>
+
+    <!-- الميزة 5 — خدمة البقاء الأمامية -->
+    <string name="keep_alive_notif_title">إيكو يحمي الوكيل</string>
+    <string name="keep_alive_notif_text">الخدمة الأمامية + قفل الإيقاظ يبقيان وكيل Termux حياً مع إطفاء الشاشة</string>
+
+    <!-- شاشة الإعداد الأول -->
+    <string name="setup_title">إعداد إيكو — خطوة بخطوة</string>
+    <string name="setup_subtitle">أكمل الخطوات بالترتيب — كل خطوة زر واحد</string>
+    <string name="setup_step_accessibility">١) فعّل خدمة التحكم (إمكانية الوصول)</string>
+    <string name="setup_step_notifications">٢) امنح الوصول إلى الإشعارات</string>
+    <string name="setup_step_microphone">٣) امنح صلاحية الميكروفون (كلمة التنبيه)</string>
+    <string name="setup_step_battery">٤) استثنِ إيكو من قتل البطارية</string>
+    <string name="setup_step_model">٥) استورد نموذج كلمة التنبيه (ZIP)</string>
+    <string name="setup_step_pair">٦) الإقران مع Termux (انسخ الرمز)</string>
+    <string name="setup_done">تم الإعداد ✓ — يمكنك إغلاق هذه الشاشة</string>
+    <string name="setup_finish">إنهاء الإعداد</string>
+    <string name="setup_do_step">تنفيذ</string>
+    <string name="setup_done_step">تمت ✓</string>
+
+    <!-- شاشة الإعدادات -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_wake_sensitivity">حساسية كلمة التنبيه (حد السكون)</string>
+    <string name="settings_wake_sensitivity_hint">قيمة أعلى = يقطع تسجيل الأمر أسرع في الأماكن الصاخبة — أو استخدم المعايرة: python eiko.py --wake-calibrate</string>
+    <string name="settings_update_frequency">فحص التحديثات كل (ساعات)</string>
+    <string name="settings_agent_side">إعدادات الوكيل (من Termux):</string>
+    <string name="settings_agent_hint">التأكيدات (confirm_words) والتطبيقات المحروسة (protected_apps) وأسماء جهات الاتصال (user_aliases) تُدار في ~/eiko/config.json خارج التطبيق — الأمان يبقى في ملف واحد لا يدخله شيء من الخارج.</string>
+
+    <!-- شاشة السجل -->
+    <string name="history_title">سجل العمليات</string>
+    <string name="history_hint">آخر 200 عملية من داخل خدمة التحكم (إجراءات ونتائج وأخطاء) — في الذاكرة فقط ولا يكتب في ملف أبداً</string>
+    <string name="history_empty">لا يوجد سجل بعد — شغّل أمراً من Termux</string>
+</resources>

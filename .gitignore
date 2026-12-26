@@ -1,0 +1,39 @@
+# Gradle / Android Studio
+.gradle/
+build/
+android-app/app/build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+
+# Python
+__pycache__/
+*.pyc
+
+# ملفات تشغيل تُنشأ محلياً — لا تُرفع للمستودع
+termux/tasks.db
+termux/trajectories.db
+termux/screens/
+termux/config.json.bak
+termux/eiko_data/
+
+# الوحدة 0 — الأسرار لا تدخل git أبداً:
+# ملف الإقران/المفاتيح: ~/eiko/secrets.json (جذر المشروع، بجانب المستودع)
+secrets.json
+# الميزة 1 — ملف .env الذي يكتبه أمر الإقران (فيه EIKO_TOKEN) لا يدخل git أبداً
+termux/.env
+.env
+
+# الوحدة 0 — مفتاح توقيع الإصدار لا يدخل git أبداً:
+# يُدار عبر GitHub Secrets (EIKO_KEYSTORE_BASE64) في CI، أو ملف محلي:
+# android-app/keystore/keystore.properties
+android-app/keystore/
+*.jks
+*.keystore
+keystore.properties
+
+# M2 — ملفات تشغيل الوكيل الدائم (تُنشأ وقت التشغيل ولا تُرفع)
+termux/.eiko_stop
+termux/.daemon.pid

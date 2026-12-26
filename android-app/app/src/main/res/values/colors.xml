@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الجزء 2 — لوحة ألوان إيكو: فاتح + داكن + ألوان الحالة -->
+    <color name="teal_primary">#0F6E5F</color>
+    <color name="teal_primary_dark">#7BDACC</color>
+    <color name="teal_secondary">#4A635D</color>
+    <color name="teal_secondary_dark">#B2CCC3</color>
+    <color name="teal_container">#A1F0DF</color>
+    <color name="teal_container_dark">#0C4F44</color>
+    <color name="teal_on_container">#00201A</color>
+    <color name="teal_on_container_dark">#A1F0DF</color>
+    <color name="eiko_on_primary">#FFFFFF</color>
+    <color name="eiko_surface">#F5FBF7</color>
+    <color name="eiko_surface_dark">#1B211F</color>
+    <color name="eiko_background">#F5FBF7</color>
+    <color name="eiko_background_dark">#101413</color>
+    <color name="eiko_on_surface">#181D1B</color>
+    <color name="eiko_on_surface_dark">#DFE4E1</color>
+    <color name="eiko_surface_variant">#DBE5E0</color>
+    <color name="eiko_surface_variant_dark">#3F4945</color>
+    <color name="eiko_on_surface_variant">#3F4945</color>
+    <color name="eiko_on_surface_variant_dark">#BFC9C4</color>
+    <color name="eiko_error">#BA1A1A</color>
+    <color name="eiko_error_dark">#FFB4AB</color>
+
+    <!-- ألوان الحالة على اللوحة -->
+    <color name="status_ok">#1B7D43</color>
+    <color name="status_warn">#B77A00</color>
+    <color name="ic_launcher_background">#0F6E5F</color>
+</resources>

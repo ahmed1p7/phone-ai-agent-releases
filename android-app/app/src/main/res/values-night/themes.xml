@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الجزء 2 — Material 3: النمط الداكن (يتبع إعداد النظام تلقائياً) -->
+    <style name="Theme.Eiko" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:statusBarColor">@color/eiko_surface_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/teal_primary_dark</item>
+        <item name="colorOnPrimary">@color/eiko_on_primary</item>
+        <item name="colorPrimaryContainer">@color/teal_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/teal_on_container_dark</item>
+        <item name="colorSecondary">@color/teal_secondary_dark</item>
+        <item name="colorSurface">@color/eiko_surface_dark</item>
+        <item name="colorOnSurface">@color/eiko_on_surface_dark</item>
+        <item name="colorSurfaceVariant">@color/eiko_surface_variant_dark</item>
+        <item name="colorOnSurfaceVariant">@color/eiko_on_surface_variant_dark</item>
+        <item name="colorError">@color/eiko_error_dark</item>
+        <item name="android:colorBackground">@color/eiko_background_dark</item>
+    </style>
+</resources>

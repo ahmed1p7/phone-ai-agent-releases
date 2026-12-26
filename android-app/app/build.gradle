@@ -1,0 +1,101 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// مفتاح توقيع الإصدار — نفس المفتاح لكل الإصدارات (حتى يكتمل التحديث فوق النسخة المثبتة).
+// المصدر الأول: متغيرات البيئة (يستخدمها CI من أسرار GitHub — الوحدة 0).
+// المصدر الثاني: ملف keystore/keystore.properties المحلي (غير مرفوع — في .gitignore).
+// لا توجد كلمة مرور افتراضية إطلاقاً: غياب المفتاح = بناء غير موقّع (وCI لا ينشره).
+def ksPropsFile = rootProject.file('keystore/keystore.properties')
+def ksProps = new Properties()
+if (ksPropsFile.exists()) {
+    ksPropsFile.withInputStream { ksProps.load(it) }
+}
+def ksStoreFile = System.getenv('EIKO_KEYSTORE_FILE') ?: ksProps['storeFile'] ?: 'keystore/eiko-release.jks'
+def ksStorePassword = System.getenv('EIKO_KEYSTORE_PASSWORD') ?: ksProps['storePassword']
+def ksKeyAlias = System.getenv('EIKO_KEY_ALIAS') ?: ksProps['keyAlias']
+def ksKeyPassword = System.getenv('EIKO_KEY_PASSWORD') ?: ksProps['keyPassword']
+def ksExists = ksStorePassword != null && ksKeyAlias != null && ksKeyPassword != null &&
+        rootProject.file(ksStoreFile).exists()
+
+// رقم واسم الإصدار من version.properties (يمكن تجاوزهما: -PversionCode=4 -PversionName=2.2)
+def versionPropsFile = rootProject.file('version.properties')
+def versionProps = new Properties()
+if (versionPropsFile.exists()) {
+    versionPropsFile.withInputStream { versionProps.load(it) }
+}
+def vCode = (project.findProperty('versionCode') ?: versionProps['versionCode'] ?: '3').toString().toInteger()
+def vName = (project.findProperty('versionName') ?: versionProps['versionName'] ?: '2.1').toString()
+
+android {
+    namespace 'com.eiko.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.eiko.app"
+        minSdk 30          // أندرويد ١١ وما فوق (هاتفك Android 14 يدعم كل الميزات)
+        targetSdk 34
+        versionCode vCode
+        versionName vName
+    }
+
+    signingConfigs {
+        release {
+            if (ksExists) {
+                storeFile rootProject.file(ksStoreFile)
+                storePassword ksStorePassword
+                keyAlias ksKeyAlias
+                keyPassword ksKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksExists) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    // نحتاج BuildConfig لقراءة رقم الإصدار داخل فحص التحديثات
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    // خادم HTTP المصغر الذي يستقبل أوامر وكيل بايثون
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+
+    // FileProvider (لمشاركة ملف التحديث مع مثبت الحزم) + تسجيل المستقبِلات
+    implementation 'androidx.core:core-ktx:1.13.1'
+
+    // الجزء 1 — فحص التحديثات الدوري عبر WorkManager (فاصل قابل للضبط، يبقى بعد الإقلاع)
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+
+    // الجزء 2 — واجهة Material 3: أزرار/بطاقات/حوارات حديثة مع AppCompat (RTL كامل)
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // M3 — كشف كلمة التنبيه داخل التطبيق: Vosk (Apache-2.0، بلا حساب/مفتاح)
+    // (بدَل بورصبين يطلب حساب Picovoice و AccessKey — انظر README قسم كلمة التنبيه)
+    implementation 'com.alphacephei:vosk-android:0.3.75@aar'
+    implementation 'net.java.dev.jna:jna:5.18.1@aar'
+
+    // اختبارات الوحدة (JVM): بوابة الرمز 401/200 + بصمة SHA-256 (الوحدة 0) + صوت كلمة التنبيه (M3)
+    // + الجزء 1: تحليل البيان وحدود الفاصل + الجزء 2: إخفاء الرمز في الشاشة
+    testImplementation 'junit:junit:4.13.2'
+}

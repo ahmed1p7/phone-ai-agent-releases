@@ -1,0 +1,14 @@
+# لا حاجة لأي مكتبة خارجية للتشغيل اليومي — إيكو يعمل بمكتبة بايثون
+# القياسية فقط: urllib, json, sqlite3, difflib, subprocess, hashlib, re.
+#
+# اختياري (الطبقة الدلالية في matcher/embeddings.py — الخطوة 4):
+#   pip install sentence-transformers
+#   النموذج: paraphrase-multilingual-MiniLM-L12-v2
+#   ثقيل على الهاتف — إيكو يعمل كاملاً بدونه (تطبيع + fuzzy).
+#
+# اختياري (الطبقتان ج/هـ — الخطوة 2 من قاعدة السرعة):
+#   ثنائي llama-server يُبنى من المصدر في Termux (راجع README قسم النماذج):
+#     pkg install git cmake clang
+#     git clone https://github.com/ggerganov/llama.cpp
+#     cd llama.cpp && cmake -B build && cmake --build build --target llama-server -j4
+#   ثم ضع النماذج في /sdcard/Eiko/models/ (الروابط في README).

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Part 2 — English strings (Arabic remains the primary language in values/) -->
+    <string name="app_name">Eiko</string>
+    <string name="app_title">Eiko — your phone assistant</string>
+    <string name="app_desc">"Hand and eye": reads your screen\'s element tree, taps, types and opens apps, and receives commands from a Python agent in Termux over a local-only connection 127.0.0.1:8080. A screenshot is used only if the tree fails or you explicitly ask — the speed rule</string>
+
+    <string name="status_label">Status:</string>
+    <string name="checking">Checking…</string>
+    <string name="status_ok">Service running, server ready (127.0.0.1:8080) — current app: %1$s</string>
+    <string name="status_off">Service stopped. Tap "Enable control service" then turn on "Eiko" in accessibility services</string>
+    <string name="capture_on">| Vision (screen capture): ready</string>
+    <string name="capture_off">| Vision: disabled (optional)</string>
+
+    <string name="btn_enable">Enable control service</string>
+    <string name="btn_capture">Enable screen capture (vision)</string>
+    <string name="btn_check">Re-check status</string>
+    <string name="btn_check_update">Check for updates</string>
+
+    <string name="version_label">Current version: %1$s (%2$d)</string>
+
+    <string name="token_label">Termux pairing token:</string>
+    <string name="token_hint">Copy the token then run in Termux (once only):\npython eiko.py --pair-token &lt;token&gt;\nStored outside git in ~/eiko/secrets.json — without it the server rejects every request (401).</string>
+    <string name="btn_copy_token">Copy pairing token</string>
+    <string name="token_copied">Token copied — paste it in Termux</string>
+    <string name="token_mismatch">Server rejects the app\'s own token — clear app data and re-pair</string>
+
+    <string name="logs_label">Recent operations:</string>
+    <string name="no_logs">No logs yet</string>
+
+    <string name="how_to">How to use:\n1) Enable the control service from the button above\n2) (Optional) enable screen capture for vision when the tree fails\n3) Install the Python agent in Termux and run it\n4) Example: python eiko.py "open Instagram"\n5) Voice: python eiko.py --listen — say "hey Eiko…"</string>
+
+    <string name="accessibility_description">A service that reads your phone screen and performs taps, typing and opens based on commands from a local smart agent in Termux. It never sends data outside; connection is localhost-only on the phone</string>
+
+    <string name="update_notif_title">Eiko update available</string>
+    <string name="update_notif_text">Version %1$s is ready to download</string>
+    <string name="update_notif_action">Tap the notification to start download and install</string>
+    <string name="update_screen_title">New update available</string>
+    <string name="update_screen_version">Version %1$s (code %2$d)</string>
+    <string name="update_notes_title">What\'s new:</string>
+    <string name="update_no_notes">No notes for this release.</string>
+    <string name="update_btn_download">Download and install now</string>
+    <string name="update_btn_later">Later</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_none">You are on the latest version</string>
+    <string name="update_failed">Could not reach the update server</string>
+
+    <string name="download_title">Downloading Eiko %1$s</string>
+    <string name="download_desc">Downloading update…</string>
+    <string name="download_progress">Downloading… %1$d%%</string>
+    <string name="download_done">Download complete</string>
+    <string name="download_failed">Download failed — try again</string>
+    <string name="install_permission_needed">Allow Eiko to install packages from unknown sources</string>
+    <string name="install_failed">Could not open the package installer</string>
+
+    <string name="btn_wake">Enable wake word "hey Eiko" (always-on assistant)</string>
+    <string name="btn_wake_model">Import wake word model (ZIP from alphacephei.com/vosk/models)</string>
+    <string name="wake_started">Wake word active — say: hey Eiko, then your command</string>
+    <string name="wake_stopped">Wake word stopped</string>
+    <string name="wake_start_failed">System refused to start the microphone service — open the app in the foreground and try again</string>
+    <string name="wake_permission_needed">Grant Eiko the microphone permission (system asks now — once)</string>
+    <string name="wake_model_missing">Wake word model missing — tap "Import wake word model" first (small ZIP ~40MB)</string>
+    <string name="wake_model_imported">Model imported ✓ — now tap "Enable wake word"</string>
+    <string name="wake_model_failed">Model import failed — make sure it is a valid Vosk model ZIP</string>
+
+    <string name="verifying_sha">Verifying file hash (SHA-256)…</string>
+    <string name="sha_ok">Hash matches — file is intact</string>
+    <string name="sha_mismatch">SHA-256 verification failed — the file will not be installed, try re-downloading</string>
+    <string name="sha_missing">Manifest has no SHA-256 hash — we refused to install as a precaution (the new channel adds it automatically)</string>
+
+    <!-- ===== Part 2 — dashboard and new screens ===== -->
+    <string name="dashboard_title">Status dashboard</string>
+    <string name="status_subtitle">Each card shows a core component — with a direct fix button when something is missing</string>
+
+    <string name="card_accessibility_title">Control service (accessibility)</string>
+    <string name="card_server_title">Local server (127.0.0.1:8080)</string>
+    <string name="card_wake_title">Wake word "hey Eiko"</string>
+    <string name="card_capture_title">Screen capture (backup vision)</string>
+    <string name="card_battery_title">Battery exception (Samsung)</string>
+    <string name="card_pair_title">Termux pairing</string>
+    <string name="card_update_title">Version and updates</string>
+    <string name="card_notifications_title">Notification access</string>
+
+    <string name="state_on">Running ✓</string>
+    <string name="state_off">Stopped</string>
+    <string name="state_ready">Ready ✓</string>
+    <string name="state_not_ready">Not enabled</string>
+    <string name="state_granted">Granted ✓</string>
+    <string name="state_not_granted">Not granted</string>
+    <string name="state_exception">Exempted ✓</string>
+    <string name="state_no_exception">Not exempted — system may kill services</string>
+    <string name="state_paired">Connected to agent ✓</string>
+    <string name="state_not_paired">Not connected — copy the token to Termux</string>
+    <string name="state_up_to_date">Up to date ✓</string>
+    <string name="state_update_available">Update available</string>
+
+    <string name="btn_fix_battery">Request exemption</string>
+    <string name="btn_open_pairing">Open pairing screen</string>
+    <string name="btn_open_setup">Step-by-step setup guide</string>
+    <string name="btn_history">History</string>
+    <string name="btn_settings">Settings</string>
+
+    <string name="battery_hint">Samsung kills background services aggressively: add Eiko to "Unmonitored apps" and enable "Allow background activity" in battery settings, then request the exemption here</string>
+    <string name="battery_settings_open">Open battery optimization settings</string>
+
+    <string name="pairing_title">Termux pairing token</string>
+    <string name="pairing_subtitle">Copy the full command to Termux — one shot, no manual steps</string>
+    <string name="pairing_hint">Copy the token then run in Termux (once only):\npython eiko.py --pair-token &lt;token&gt;\nStored outside git in ~/eiko/secrets.json — without it the server rejects every request (401).</string>
+    <string name="token_tap_to_reveal">Token hidden for safety — tap to reveal</string>
+    <string name="token_tap_to_hide">Tap to hide again</string>
+
+    <!-- Feature 1 — full one-shot Termux command -->
+    <string name="command_title">Full install command (copy-paste into Termux)</string>
+    <string name="command_hint">The command installs Python, writes the token to .env, then verifies pairing.\nIf you cloned the repo to ~/eiko instead of ~/phone-ai-agent, adjust the cd part first.</string>
+    <string name="btn_copy_command">Copy the full install command</string>
+    <string name="command_copied">Command copied — paste it in Termux and press Enter</string>
+    <string name="btn_pairing_next">Next: step-by-step setup guide</string>
+
+    <!-- Feature 3 — permissions readiness screen -->
+    <string name="permissions_title">Permissions readiness check</string>
+    <string name="permissions_subtitle">Green = granted, red = missing. The two critical ones (accessibility and microphone) must be on before the agent can work.</string>
+    <string name="btn_enable_all">Enable all</string>
+    <string name="btn_open_permission">Enable</string>
+    <string name="permissions_ready">All critical permissions granted ✓ — Eiko is ready</string>
+    <string name="permissions_not_ready">At least one red item — the agent will not run before accessibility and microphone are enabled</string>
+    <string name="perm_accessibility">Control service (accessibility) — critical</string>
+    <string name="perm_microphone">Microphone (wake word) — critical</string>
+    <string name="perm_contacts">Contacts (call and WhatsApp commands)</string>
+    <string name="perm_phone">Phone / direct call (ACTION_CALL)</string>
+    <string name="perm_sms">SMS (text message commands)</string>
+    <string name="perm_overlay">Draw over other apps (optional)</string>
+    <string name="perm_battery">Battery exemption (Samsung kills services)</string>
+    <string name="perm_notifications">App notifications (Android 13+)</string>
+
+    <!-- Feature 5 — keep-alive foreground service -->
+    <string name="keep_alive_notif_title">Eiko is protecting the agent</string>
+    <string name="keep_alive_notif_text">Foreground service + wake lock keep the Termux agent alive with the screen off</string>
+
+    <string name="setup_title">Eiko setup — step by step</string>
+    <string name="setup_subtitle">Complete the steps in order — each step is one tap</string>
+    <string name="setup_step_accessibility">1) Enable the control service (accessibility)</string>
+    <string name="setup_step_notifications">2) Grant notification access</string>
+    <string name="setup_step_microphone">3) Grant microphone permission (wake word)</string>
+    <string name="setup_step_battery">4) Exempt Eiko from battery killing</string>
+    <string name="setup_step_model">5) Import the wake word model (ZIP)</string>
+    <string name="setup_step_pair">6) Pair with Termux (copy the token)</string>
+    <string name="setup_done">Setup complete ✓ — you can close this screen</string>
+    <string name="setup_finish">Finish setup</string>
+    <string name="setup_do_step">Do it</string>
+    <string name="setup_done_step">Done ✓</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_wake_sensitivity">Wake word sensitivity (silence threshold)</string>
+    <string name="settings_wake_sensitivity_hint">Higher value = cuts the command recording sooner in noisy places — or use calibration: python eiko.py --wake-calibrate</string>
+    <string name="settings_update_frequency">Check for updates every (hours)</string>
+    <string name="settings_agent_side">Agent settings (from Termux):</string>
+    <string name="settings_agent_hint">Confirmations (confirm_words), protected apps (protected_apps) and contact aliases (user_aliases) are managed in ~/eiko/config.json outside the app — security stays in one file nothing external writes to.</string>
+
+    <string name="history_title">Operation history</string>
+    <string name="history_hint">Last 200 operations inside the control service (actions, results, errors) — memory only, never written to a file</string>
+    <string name="history_empty">No history yet — run a command from Termux</string>
+</resources>

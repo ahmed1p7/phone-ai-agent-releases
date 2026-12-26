@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    سياسة الشبكة: يسمح هذا الملف بالاتصال غير المشفر (HTTP) مع loopback فقط
+    (127.0.0.1 / localhost) — وهو ما تحتاجه الشاشة الرئيسية لفحص حالة الخادم المحلي.
+    كل الاتصالات الخارجية الأخرى تظل ممنوعة: التطبيق أصلاً لا يستخدم الإنترنت.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- الاتصال المحلي فقط: 127.0.0.1 لا يخرج من الهاتف -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- فحص التحديثات (قناة الإصدارات العامة) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- حتى يستطيع التطبيق فتح أي تطبيق بالاسم ومعرفة قائمة التطبيقات -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!-- الوحدة 1 — زر «تشغيل الوكيل» من إشعار فشل التسليم: أمر مباشر إلى خدمة
+         RUN_COMMAND في Termux. الصلاحية تُمنح مرة واحدة (انظر TermuxLauncher):
+         adb shell pm grant com.eiko.app com.termux.permission.RUN_COMMAND
+         وبدونها يبقى مسار الاحتياط: فتح Termux نفسه -->
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+
+    <!-- العين الثانية (MediaProjection): خدمة أمامية لالتقاط الشاشة عند الضرورة فقط -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- M3 — كلمة التنبيه «يا إيكو» داخل التطبيق: ميكروفون خدمة أمامية -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- الميزة 2 — الاتصال المباشر (ACTION_CALL) لأوامر «اتصل على X».
+         غيب الصلاحية → احتياط ACTION_DIAL تلقائي داخل الخدمة. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <!-- الميزة 2/3 — الرسائل: تُطلب من شاشة الأذونات؛ مسار smsto: يعمل حتى بلاها -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- الميزة 3 — شاشة الأذونات: النوافذ العلقية + استثناء البطارية -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- الميزة 5 — خدمة البقاء الأمامية (specialUse): إشعار دائم + قفل إيقاظ -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- إعادة جدولة فحص التحديثات بعد إعادة تشغيل الجهاز -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- تثبيت تحديث التطبيق (بعد تنزيل ملف APK) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- الجزء 4 — جهات الاتصال لأوامر واتساب («ابعت لأمي»):
+         تُطلب من المستخدم صراحة في الواجهة ولا تُقرأ إلا عبر الخادم المحلي المقترن -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- v2 القسم 10 — أدوات الجهاز: المنبه/المؤقت عبر AlarmClock Intents -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- اسمح بالاتصال غير المشفر مع 127.0.0.1 فقط (فحص الحالة من الشاشة الرئيسية)
+         أندرويد يمنع HTTP غير المشفر افتراضياً — هذا الملف يفتحه للـ loopback حصراً -->
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Eiko">
+
+        <!-- الشاشة الرئيسية: زر تفعيل الخدمة + زر تفعيل الرؤية + الحالة + السجل -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- شاشة التحديث: تفاصيل الإصدار + التحميل + فتح مثبت الحزم -->
+        <activity
+            android:name=".UpdateActivity"
+            android:exported="false"
+            android:label="@string/update_screen_title" />
+
+        <!-- الجزء 2 — شاشة الإقران: الرمز مقنّع افتراضياً + زر نسخ + أمر كامل -->
+        <activity
+            android:name=".PairingActivity"
+            android:exported="false"
+            android:label="@string/pairing_title" />
+
+        <!-- الميزة 3 — فحص جاهزية الأذونات: صفوف خضراء/حمراء + «فعّل الكل» -->
+        <activity
+            android:name=".PermissionsActivity"
+            android:exported="false"
+            android:label="@string/permissions_title" />
+
+        <!-- الجزء 2 — دليل الإعداد الأول (خطوة بخطوة) -->
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:label="@string/setup_title" />
+
+        <!-- الجزء 2 — الإعدادات: حساسية كلمة التنبيه + فاصل التحديثات -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title" />
+
+        <!-- الجزء 2 — سجل العمليات -->
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:label="@string/history_title" />
+
+        <!-- الفحص الدوري للتحديثات + الاستجابة لإقلاع الجهاز -->
+        <receiver
+            android:name=".UpdateCheckReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="com.eiko.app.action.CHECK_UPDATE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- مشاركة ملف الـ APK المُنزّل مع مثبت الحزم -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- اليد والعين الأساسية: خدمة إمكانية الوصول — شجرة العناصر (المصدر الأول للمعلومات) -->
+        <service
+            android:name=".DeviceControlService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- العين الثانية: خدمة أمامية لالتقاط الشاشة عبر MediaProjection.
+             تعمل بالتوازي مع خدمة إمكانية الوصول، وتُستخدم فقط إذا فشلت شجرة
+             العناصر في تحديد الهدف أو طلب المستخدم ذلك صراحة (قاعدة السرعة). -->
+        <service
+            android:name=".ScreenCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- M3 — كلمة التنبيه: خدمة أمامية من نوع microphone تستمع لـ«يا إيكو»
+             ثم تسجّل الأمر وتسلّمه لوكيل Termux على 127.0.0.1:8090 -->
+        <service
+            android:name=".WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- الميزة 5 — خدمة البقاء: إشعار دائم + قفل إيقاظ جزئي يبقي وكيل Termux
+             حياً مع إطفاء الشاشة (termux-wake-lock يحرس من الجهة الأخرى). -->
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="keep_agent_alive" />
+        </service>
+
+        <!-- M7E — قارئ الإشعارات: يعرضها الوكيل عبر GET /notifications.
+             تفعيله يدوي مرة واحدة: الإعدادات ← تطبيقات خاصة ← الوصول إلى الإشعارات ← إيكو -->
+        <service
+            android:name=".NotificationReaderService"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>
