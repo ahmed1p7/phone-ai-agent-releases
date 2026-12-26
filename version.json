@@ -1,10 +1,10 @@
 {
-  "versionCode": 1044,
-  "versionName": "2.2.44",
-  "notes": "- الوحدة 1 — إصلاح جذر «سمع كلمة التنبيه لكن الوكيل غير متصل»: كان جسر M3 يرسل POST واحداً بلا فحص صحة ولا إعادة، ويختزل كل الأعطال (موت الوكيل/401/404) في رسالة عامة واحدة + التشخيص: التطبيق القديم (v1042) يرسل إلى /command بينما الوكيل v7 يقبل /wake-command فقط → 404 يُعرض «غير متصل» بينما فحص الوكيل للتطبيق ناجح — لهذا كان التناقض + BridgeClient.kt (منطق نقي): تصنيف الفشل (ميت/401/404/5xx/نجاح) وآلة حالة تسليم مختبرة وجدولة المواصفة (بوابة /health بلا رمز: فورية ثم 500ms→1s→2s، دورة كل 3 ثوان حتى 30 ثانية) + الرمز طازج قبل كل POST عبر TokenHolder + مستمع تفضيلات يُبطل المخزون فوراً + إشعار فشل بسبب محدد مع زرّي [إعادة إرسال الأمر] [تشغيل الوكيل] (الأخير عبر TermuxLauncher: RUN_COMMAND إن مُنحت صلاحيتها وإلا فتح Termux) + إشعار منفصل دقيق لعدم بدء الخدمة نفسها + اختبارات JVM جديدة ×18 (المجموع في ملفها) تغطي: التصنيف والجدولة وآلة الحالة (10 دورات ثم إيقاف، 404 فوري، 401 محاولة فورية واحدة، إحياء خلال النافذة، 5xx يعاد و4xx يوقف) والرمز الطازج بعد إبطال المستمع",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1044/eiko-2.2.44.apk",
-  "size": 51857663,
-  "apkSize": 51857663,
-  "sha256": "8d772a8ff03bc96c64374d8606ad3bbe558443788c9bfc9642ff27d1d8763a44",
-  "publishedAt": "2026-12-24T01:15:07Z"
+  "versionCode": 1048,
+  "versionName": "2.2.48",
+  "notes": "- إصلاح تجميع Kotlin الذي أوقف النشر (التشغيلات 45-47) + بوابة اختبارات صادقة: - ToolActions: استيراد AlarmClock من android.provider لا android.app (الاستيراد الخاطئ أسقط كل مراجع putExtra/addFlags) - ToolActions: coerceToText(ctx) بدل coerceText غير الموجودة في ClipData.Item - PermissionsActivity: statusViews تصبح ArrayList<TextView> (List لا تملك add داخل apply) - release.yml: set -eo pipefail في خطوتي الاختبارات والبناء — tee كان يبتلع رمز خروج gradle فنجحت بوابة الاختبارات في تشغيل 47 رغم FAILED لـ compileReleaseKotlin",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1048/eiko-2.2.48.apk",
+  "size": 51904159,
+  "apkSize": 51904159,
+  "sha256": "ace640e779679404d775fd670d39c54c055091ca87e4a1244adcc513d5d0c0e9",
+  "publishedAt": "2026-12-26T00:24:46Z"
 }
