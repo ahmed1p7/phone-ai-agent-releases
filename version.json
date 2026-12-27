@@ -1,10 +1,10 @@
 {
-  "versionCode": 1050,
-  "versionName": "2.2.50",
-  "notes": "- v3 — التشغيل بأمر واحد: eiko start/stop/restart/status/doctor --fix + إصلاح جذر (خيط serve_forever الضائع)",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1050/eiko-2.2.50.apk",
-  "size": 51925691,
-  "apkSize": 51925691,
-  "sha256": "a84f2059ce138e6536ffcd93db2180c468a0cd6c4cd0747ff94566e07c59fdc7",
-  "publishedAt": "2026-12-26T19:35:45Z"
+  "versionCode": 1051,
+  "versionName": "2.2.51",
+  "notes": "- v3.2 — إصلاح «Permission denied» لأمر eiko + توحيد المسار القانوني ~/eiko (config.json + bin/eiko + ONBOARDING)",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1051/eiko-2.2.51.apk",
+  "size": 51925687,
+  "apkSize": 51925687,
+  "sha256": "c386463a96d65d10021577c29c536a36bed3da47d673545ca793f6237df0c959",
+  "publishedAt": "2026-12-27T12:01:22Z"
 }
