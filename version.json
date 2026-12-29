@@ -1,10 +1,10 @@
 {
-  "versionCode": 1054,
-  "versionName": "2.2.54",
-  "notes": "- v4-3/4 — بطاقة نماذج الصوت في الإعدادات (تخطيط) + سلاسل v4 العربية + config.json: repo_dir القانوني ~/eiko/termux + bin/eiko: install في sh خالص + شفاء ذاتي +x",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1054/eiko-2.2.54.apk",
+  "versionCode": 1055,
+  "versionName": "2.2.55",
+  "notes": "- v4-4/5 — SettingsActivity: بطاقة نماذج الصوت المحلية (تنزيل بنقرة + تقدم + إعادة تشغيل الخدمة تلقائياً بعد التنزيل)",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1055/eiko-2.2.55.apk",
   "size": 51947687,
   "apkSize": 51947687,
-  "sha256": "f51f8c36f175ffa065be58dc4a918b03e46d561934b4fc161447ba81a485d76f",
-  "publishedAt": "2026-12-29T02:09:57Z"
+  "sha256": "b550a5fde3ce7966f4afea6069f60c8d96dc71e56b14334ad759ba931c6f4f38",
+  "publishedAt": "2026-12-29T02:22:00Z"
 }
