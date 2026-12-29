@@ -1,10 +1,10 @@
 {
-  "versionCode": 1056,
-  "versionName": "2.2.56",
-  "notes": "- v4-5/5 — WakeWordService: قلب الصوت المحلي الكامل (أسلوب PhoneDive بلا سحابة): ١) بعد كلمة التنبيه المتعرف العربي المحلي يفك الأمر على نفس الميكروفون (متعرف النظام احتياط ثانٍ فقط) ٢) الاستماع المستمر يفك الجمل داخل الجهاز ويسلّم نصاً (لا WAV ولا إنترنت) ٣) AEC + كبت ضجيج + تهدئة صدى ثانيتين بعد كل تسليم ٤) سقف جملة 10 ثوان ٥) نموذج عربي واحد مشترك بالذاكرة يُحمّل خلفياً ٦) مطابقة إيكو المرنة (ArabicVoice) — التعليقات مقتطعة للحجم فقط",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1056/eiko-2.2.56.apk",
-  "size": 51947687,
-  "apkSize": 51947687,
-  "sha256": "7aca93cb47653fb9198d238f0caf26b6621ff1e022a81460c03dafc412497788",
-  "publishedAt": "2026-12-29T02:38:44Z"
+  "versionCode": 1057,
+  "versionName": "2.2.57",
+  "notes": "- Merge remote-tracking branch 'origin/main'",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1057/eiko-2.2.57.apk",
+  "size": 51948363,
+  "apkSize": 51948363,
+  "sha256": "1bb833a109b5a4513abc0b7610d3f88954ab53be2081f749713f244ce3d9ff85",
+  "publishedAt": "2026-12-29T04:28:25Z"
 }
