@@ -1,10 +1,10 @@
 {
-  "versionCode": 1051,
-  "versionName": "2.2.51",
-  "notes": "- v3.2 — إصلاح «Permission denied» لأمر eiko + توحيد المسار القانوني ~/eiko (config.json + bin/eiko + ONBOARDING)",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1051/eiko-2.2.51.apk",
+  "versionCode": 1052,
+  "versionName": "2.2.52",
+  "notes": "- v4-1/4 — الصوت المحلي: منطق النص العربي النقي (ArabicVoice) — تطبيع + مطابقة إيكو المرنة + جرد كلمة التنبيه (مختبر JVM)",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1052/eiko-2.2.52.apk",
   "size": 51925687,
   "apkSize": 51925687,
-  "sha256": "c386463a96d65d10021577c29c536a36bed3da47d673545ca793f6237df0c959",
-  "publishedAt": "2026-12-27T12:01:22Z"
+  "sha256": "f70b44c676a23b9132929195195588f14bb1933d32c42a8bb2253c8223f985ad",
+  "publishedAt": "2026-12-29T01:47:34Z"
 }
