@@ -1,10 +1,10 @@
 {
-  "versionCode": 1052,
-  "versionName": "2.2.52",
-  "notes": "- v4-1/4 — الصوت المحلي: منطق النص العربي النقي (ArabicVoice) — تطبيع + مطابقة إيكو المرنة + جرد كلمة التنبيه (مختبر JVM)",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1052/eiko-2.2.52.apk",
-  "size": 51925687,
-  "apkSize": 51925687,
-  "sha256": "f70b44c676a23b9132929195195588f14bb1933d32c42a8bb2253c8223f985ad",
-  "publishedAt": "2026-12-29T01:47:34Z"
+  "versionCode": 1053,
+  "versionName": "2.2.53",
+  "notes": "- v4-2/4 — VoskModels (تنزيل النماذج داخل التطبيق) + اختبارات ArabicVoice (17 JVM) + PairingActivity: المسار القانوني ~/eiko/termux مع git clone احتياطي (v3.2)",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1053/eiko-2.2.53.apk",
+  "size": 51942075,
+  "apkSize": 51942075,
+  "sha256": "2f65bc118d379d31f741bc76a7a4ec6a980d886c8b3e9f0e69f8dfb20d49bd66",
+  "publishedAt": "2026-12-29T01:53:06Z"
 }
