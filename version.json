@@ -1,10 +1,10 @@
 {
-  "versionCode": 1066,
-  "versionName": "2.2.66",
-  "notes": "- إصلاح اختبارات CI: markLine يكتب مسافة بعد الفاصلة ويحجب قيمة كلمة المرور دائماً؛ اختبار الحقل editable=true؛ اختبار عدادات VAD يطابق دلالات العد (silenceMs قبل الكلام فقط).",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1066/eiko-2.2.66.apk",
-  "size": 42736786,
-  "apkSize": 42736786,
-  "sha256": "d781f7bb6b3c718c36d87f3a4337bb9c0d93fcef8c9822f668e6f52ca1c4cb40",
-  "publishedAt": "2026-12-30T02:46:27Z"
+  "versionCode": 1067,
+  "versionName": "2.2.67",
+  "notes": "- إصلاح انهيار الفتح بعد v1066: نسخ كل وحدات بايثون (القائمة البيضاء أغفلت asr/daemon/voice/whatsapp/planner فعطّلت الوكيل)، تحصين مسار الإقلاع بالكامل (try/catch حول بدء الخدمات والتحديثات والتحديث الدوري)، منع حلقة انهيار عامل بايثون (التقاط Throwable وإيقاف هادئ)، واحتياط لفشل startForeground بنوع specialUse.",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1067/eiko-2.2.67.apk",
+  "size": 42809562,
+  "apkSize": 42809562,
+  "sha256": "71c5d675f47859565f435eaaea7b7e473b7cbebdec51ba90f3cdc63bcfc923ee",
+  "publishedAt": "2026-12-30T03:58:49Z"
 }
