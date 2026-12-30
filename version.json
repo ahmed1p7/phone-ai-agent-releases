@@ -1,10 +1,10 @@
 {
-  "versionCode": 1057,
-  "versionName": "2.2.57",
-  "notes": "- Merge remote-tracking branch 'origin/main'",
-  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1057/eiko-2.2.57.apk",
-  "size": 51948363,
-  "apkSize": 51948363,
-  "sha256": "1bb833a109b5a4513abc0b7610d3f88954ab53be2081f749713f244ce3d9ff85",
-  "publishedAt": "2026-12-29T04:28:25Z"
+  "versionCode": 1066,
+  "versionName": "2.2.66",
+  "notes": "- إصلاح اختبارات CI: markLine يكتب مسافة بعد الفاصلة ويحجب قيمة كلمة المرور دائماً؛ اختبار الحقل editable=true؛ اختبار عدادات VAD يطابق دلالات العد (silenceMs قبل الكلام فقط).",
+  "apkUrl": "https://github.com/ahmed1p7/phone-ai-agent-releases/releases/download/v1066/eiko-2.2.66.apk",
+  "size": 42736786,
+  "apkSize": 42736786,
+  "sha256": "d781f7bb6b3c718c36d87f3a4337bb9c0d93fcef8c9822f668e6f52ca1c4cb40",
+  "publishedAt": "2026-12-30T02:46:27Z"
 }
